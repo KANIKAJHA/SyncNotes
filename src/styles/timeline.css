@@ -1,0 +1,185 @@
+/* FILE: src/styles/timeline.css | PURPOSE: Styles the bottom version-history timeline, scrubber slider, markers, and preview pane | USED BY: main.jsx */
+
+/* Timeline dock layout */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.timeline__title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline__title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.timeline__count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.timeline__scrubber-wrap {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline__scrubber-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.timeline__slider {
+  flex: 1;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.timeline__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline__live-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-success);
+}
+
+/* Horizontal scrollable checkpoint track */
+.timeline__track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+}
+
+/* Individual author-colored version marker */
+.version-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.version-marker:hover {
+  border-color: var(--marker-color);
+  background: var(--bg-surface);
+}
+
+.version-marker--selected {
+  border-color: var(--marker-color);
+  background: var(--bg-hover);
+  box-shadow: 0 0 0 1px var(--marker-color);
+}
+
+.version-marker__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--marker-color);
+}
+
+.version-marker__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.version-marker__author {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.version-marker__time {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Read-only historical version preview inside the editor card */
+.version-preview {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.version-preview__banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px var(--space-4);
+  background: var(--bg-preview-banner);
+  border-bottom: 1px solid var(--border-preview);
+}
+
+.version-preview__info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.version-preview__badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.version-preview__time,
+.version-preview__diff-note {
+  color: var(--text-secondary);
+}
+
+.version-preview__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.version-preview__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: var(--bg-preview-content);
+}
+
+.version-preview__highlight {
+  background: var(--bg-preview-highlight);
+  color: var(--text-primary);
+  border-radius: 3px;
+  padding: 1px 0;
+}

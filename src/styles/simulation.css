@@ -1,0 +1,130 @@
+/* FILE: src/styles/simulation.css | PURPOSE: Styles the right simulation panel, sliders, collaborator list, demos, convergence hashes, and op log | USED BY: main.jsx */
+
+/* Right-hand simulation control panel */
+.simulation-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+.sim-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-section--grow { flex: 1; min-height: 170px; }
+
+.sim-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sim-section__title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+/* Range slider fields */
+.slider-field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-secondary); }
+.slider-field__label { display: flex; justify-content: space-between; }
+.slider-field input[type='range'] { width: 100%; accent-color: var(--accent-primary); cursor: pointer; }
+
+/* Collaborator online/offline list */
+.collab-list { display: flex; flex-direction: column; gap: 6px; }
+.collab-item-wrap { display: flex; flex-direction: column; gap: 6px; }
+.collab-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; }
+.collab-item__info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.collab-item__text { display: flex; flex-direction: column; min-width: 0; }
+.collab-item__name { font-size: 12px; font-weight: 600; }
+.collab-item__role { font-weight: 400; color: var(--text-muted); }
+.collab-item__email { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+.collab-item__queue { font-size: 10px; color: var(--accent-warn); font-weight: 600; }
+.collab-item__actions { display: flex; align-items: center; gap: 4px; }
+
+.collab-inline-form,
+.collab-edit-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+/* One-click conflict scenario buttons */
+.scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.scenario-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.scenario-btn:hover { border-color: var(--accent-primary); background: var(--bg-hover); }
+.scenario-btn__label { font-size: 11px; font-weight: 700; color: var(--text-primary); }
+.scenario-btn__desc { font-size: 10px; color: var(--text-muted); line-height: 1.3; }
+
+/* Replica convergence table */
+.convergence-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); }
+.convergence-badge--ok { background: var(--accent-success-bg); color: var(--accent-success); }
+.convergence-badge--busy { background: var(--accent-warn-bg); color: var(--accent-warn); }
+
+.replica-grid { display: flex; flex-direction: column; gap: 5px; }
+.replica-row { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.replica-row--offline { opacity: 0.55; }
+.replica-row__dot { width: 8px; height: 8px; border-radius: 50%; }
+.replica-row__name { flex: 1; font-weight: 500; }
+.replica-row__hash {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.replica-row__len { font-size: 11px; color: var(--text-muted); min-width: 34px; text-align: right; }
+.replica-row__pending { font-size: 10px; font-weight: 600; color: var(--accent-warn); }
+
+/* Scrolling operation log */
+.op-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; max-height: 220px; }
+.op-log__empty { color: var(--text-muted); font-size: 12px; }
+
+.op-log__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+}
+
+.op-log__badge { color: #ffffff; font-weight: 600; font-size: 10px; padding: 1px 6px; border-radius: var(--radius-pill); }
+.op-log__type { font-weight: 600; font-size: 10px; text-transform: uppercase; }
+.op-log__type--insert { color: var(--accent-success); }
+.op-log__type--delete { color: var(--accent-danger); }
+.op-log__detail { flex: 1; font-family: var(--font-mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.op-log__time { color: var(--text-muted); font-size: 10px; }

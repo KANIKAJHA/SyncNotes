@@ -1,0 +1,200 @@
+/* FILE: src/styles/layout.css | PURPOSE: Defines the outer app shell, header bar, 3-column workspace grid, sidebar, and bottom timeline dock | USED BY: main.jsx */
+
+/* Outer full-height application shell */
+.app-shell {
+  display: grid;
+  grid-template-rows: 58px minmax(0, 1fr) auto;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Top header bar */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-5);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: var(--z-header);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.app-header__home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 0;
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-header__home-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.app-header__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.app-header__title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.app-header__subtitle { font-size: 11px; color: var(--text-muted); }
+
+.app-header__notice {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-notice);
+  border: 1px solid var(--border-notice);
+  color: var(--text-notice);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* 3-column workspace grid: sidebar | editor | simulation panel */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 330px;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left sidebar navigation */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
+  min-height: 0;
+}
+
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sidebar__list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar__item:hover { background-color: var(--bg-subtle); }
+.sidebar__item--active { background-color: var(--bg-hover); border-color: var(--border-active); }
+
+.sidebar__item-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 28px 9px 10px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar__item-title {
+  width: 100%;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar__item-preview {
+  width: 100%;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar__item-time { font-size: 10px; color: var(--text-muted); }
+
+.sidebar__delete-btn {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.sidebar__delete-btn:hover { background: var(--bg-danger-hover); color: var(--accent-danger); }
+
+.sidebar__empty {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Center and right columns */
+.editor-column,
+.simulation-column {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bottom timeline dock */
+.timeline-dock {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-2) var(--space-4);
+}

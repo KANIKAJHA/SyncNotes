@@ -1,0 +1,103 @@
+/* FILE: src/styles/variables.css | PURPOSE: Defines light and dark CSS custom properties for palette, spacing, radii, typography, and z-index | USED BY: main.jsx */
+
+/* Light theme tokens (default) */
+:root {
+  color-scheme: light;
+
+  --bg-app: #f3f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #eef2ff;
+  --bg-chip: #e2e8f0;
+  --bg-offline: #fffbeb;
+  --bg-notice: #eff6ff;
+  --bg-danger-hover: #fee2e2;
+  --bg-preview-banner: #fefce8;
+  --bg-preview-content: #fffdf7;
+  --bg-preview-highlight: #fde047;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-active: #c7d2fe;
+  --border-active-chip: #93c5fd;
+  --border-notice: #bfdbfe;
+  --border-online: #bbf7d0;
+  --border-offline: #fde68a;
+  --border-preview: #fde047;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-notice: #1e40af;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-success: #16a34a;
+  --accent-success-bg: #dcfce7;
+  --accent-warn: #d97706;
+  --accent-warn-bg: #fef3c7;
+  --accent-danger: #dc2626;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --z-overlay: 10;
+  --z-cursor-flag: 20;
+  --z-header: 30;
+}
+
+/* Dark theme token overrides */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-app: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-hover: #172554;
+  --bg-chip: #1e293b;
+  --bg-offline: #241b0c;
+  --bg-notice: #172554;
+  --bg-danger-hover: rgba(239, 68, 68, 0.2);
+  --bg-preview-banner: #29200d;
+  --bg-preview-content: #0f172a;
+  --bg-preview-highlight: #854d0e;
+
+  --border-subtle: #243044;
+  --border-strong: #334155;
+  --border-active: #3b82f6;
+  --border-active-chip: #3b82f6;
+  --border-notice: #1d4ed8;
+  --border-online: rgba(34, 197, 94, 0.35);
+  --border-offline: rgba(245, 158, 11, 0.35);
+  --border-preview: #a16207;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-notice: #93c5fd;
+
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-success: #4ade80;
+  --accent-success-bg: rgba(34, 197, 94, 0.16);
+  --accent-warn: #fbbf24;
+  --accent-warn-bg: rgba(245, 158, 11, 0.16);
+  --accent-danger: #f87171;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+}

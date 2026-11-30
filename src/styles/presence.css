@@ -1,0 +1,114 @@
+/* FILE: src/styles/presence.css | PURPOSE: Styles the presence bar, collaborator chips, and circular avatars | USED BY: main.jsx */
+
+/* Top editor presence bar */
+.presence-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 8px var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.presence-bar__avatars {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Clickable collaborator presence chip */
+.presence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.presence-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.presence-chip--active {
+  background: var(--bg-hover);
+  border-color: var(--border-active-chip);
+}
+
+.presence-chip__active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.presence-chip--offline {
+  opacity: 0.55;
+}
+
+.presence-chip__name {
+  font-weight: 500;
+}
+
+.presence-chip__tag {
+  font-size: 10px;
+  color: var(--accent-warn);
+  font-weight: 600;
+}
+
+.presence-bar__summary {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.presence-typing-note {
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+/* Circular avatar badge */
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--avatar-color);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.avatar--offline {
+  filter: grayscale(70%);
+}
+
+.avatar--typing {
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--avatar-color);
+}
+
+.avatar__status-dot {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg-surface);
+  background-color: #22c55e;
+}
+
+.avatar--offline .avatar__status-dot {
+  background-color: #94a3b8;
+}
