@@ -35,3 +35,9 @@ npm run build
 5. **Version History**: Drag the bottom **Scrub** slider or click any colored marker to preview an earlier version with highlighted differences, then click **Restore This Version** or **Back to Live Editor**.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [src/merge-engine/mergeEngine.test-notes.md](src/merge-engine/mergeEngine.test-notes.md) for algorithm details and verification cases.
+
+
+
+See our product here 
+" https://sync-notes-mu.vercel.app/ "
+Successfully deployed 
